@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SharePoint Field Inspector",
+  "version": "1.0",
+  "description": "Hover over SharePoint list column headers to see internal field names",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://*.sharepoint.com/*"],
+  "content_scripts": [
+    {
+      "matches": [  
+        "https://*.sharepoint.com/sites/*/Lists/*",
+        "https://*.sharepoint.com/sites/*/SitePages*"
+        ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
